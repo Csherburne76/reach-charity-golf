@@ -30,11 +30,9 @@ body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.15s, box-shadow 0.15s;
   cursor: default;
   text-decoration: none;
 }
-.tier-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
 .tier-card.coming-soon { cursor: default; opacity: 0.75; }
 .tier-card.coming-soon:hover { transform: none; box-shadow: none; }
 

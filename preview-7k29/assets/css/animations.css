@@ -1,0 +1,67 @@
+/* All content starts visible. Scroll effects play once per page visit. */
+nav.is-scrolled {
+  background-color: var(--green-dark);
+  box-shadow: 0 4px 16px #0a201925;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  nav { transition: background-color .3s, box-shadow .3s; }
+  nav:not(.is-scrolled) { background-color: rgba(26, 61, 43, .91); }
+
+  .hero-bg { animation: fairway 18s ease-out forwards; }
+  @keyframes fairway {
+    to { transform: scale(1.045); }
+  }
+
+  .hero h1, .form-hero h1, .entered {
+    animation: arrive .6s cubic-bezier(.22,.7,.3,1) var(--delay, 0ms) backwards;
+  }
+  @keyframes arrive {
+    from { opacity: .68; translate: 0 9px; }
+  }
+  .prize-frame.entered { animation-duration: .85s; }
+  .hole-sponsors.entered { animation: tribute 1.1s ease-out; }
+  @keyframes tribute {
+    from { opacity: .7; }
+  }
+
+  .title-sponsor.entered .eyebrow::before,
+  .title-sponsor.entered .eyebrow::after {
+    animation: extend .75s ease-out backwards;
+    transform-origin: right;
+  }
+  .title-sponsor.entered .eyebrow::after { transform-origin: left; }
+  @keyframes extend {
+    from { transform: scaleX(0); }
+  }
+
+  /* Keep the real value in the layout and accessibility tree. */
+  .amount:has(.counting) { position: relative; color: transparent; }
+  .counting { position: absolute; inset: 0; color: var(--gold); }
+}
+@media print, (prefers-reduced-motion: reduce) {
+  .counting { display: none; }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 901px) {
+    .nav-links { align-items: center; }
+    .nav-cta { display: inline-block; }
+  }
+  .btn-gold, .strip-link, .nav-links .nav-cta, .register-top, .tier-cta.active,
+  .tier-card, .gold-sponsors li, .specialty-sponsors > div {
+    transition: transform .24s ease-out, box-shadow .24s ease-out, background-color .24s;
+  }
+  :is(.btn-gold, .strip-link, .nav-cta, .register-top, .tier-cta.active):hover {
+    background-color: var(--gold-light);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px #8e6c2533;
+  }
+  .tier-card:not(.coming-soon):hover, .gold-sponsors li:has(a):hover,
+  .specialty-sponsors > div:has(a):hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px #1a3d2b17;
+  }
+  .sponsor-panels a img, .dealer-logo, .hero-logo img { transition: transform .35s ease-out; }
+  .sponsor-panels a:hover img, .dealer a:hover img, .hero-logo:hover img { transform: scale(1.025); }
+}

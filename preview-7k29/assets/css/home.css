@@ -50,8 +50,8 @@ nav {
 .hero-detail .label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.2rem; }
 .hero-detail .value { font-size: 0.95rem; font-weight: 500; }
 .hero-buttons { display: none; }
-.btn-gold { background: var(--gold); color: var(--green-dark); padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; transition: background 0.2s, transform 0.15s; display: inline-block; }
-.btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+.btn-gold { background: var(--gold); color: var(--green-dark); padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem; letter-spacing: 0.05em; display: inline-block; }
+.btn-gold:hover { background: var(--gold-light); }
 
 .hero-logo {
   position: absolute;
@@ -373,13 +373,14 @@ footer a { color: var(--gold-light); text-decoration: none; }
   padding-block: clamp(2.5rem, 5vw, 4rem);
   --gap: clamp(1rem, 2vw, 1.75rem);
 }
-.gold-sponsors .eyebrow { font-size: .95rem; color: var(--green-dark); margin-bottom: 1.65rem; }
+.sponsor-panels h3.eyebrow { font-size: clamp(.8rem, 3.7vw, .95rem); color: var(--green-dark); margin-bottom: 1.65rem; }
 .gold-sponsors ul, .specialty-sponsors {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--gap);
 }
-.specialty-sponsors { margin-top: var(--gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
+#specialty-heading { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.specialty-sponsors { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .gold-sponsors li, .specialty-sponsors > div {
   background: white;
   padding: 2rem 1rem;
@@ -415,16 +416,6 @@ footer a { color: var(--gold-light); text-decoration: none; }
   .gold-sponsors ul { grid-template-columns: 1fr; }
   .gold-sponsors li { min-height: 12rem; }
   .gold-sponsors img { height: 7.25rem; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sponsor-panels, .hole-sponsors {
-      animation: sponsor-entry linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 18%;
-    }
-    @keyframes sponsor-entry { from { opacity: .5; transform: translateY(10px); } }
-  }
 }
 .activities ul {
   list-style: none;
@@ -475,6 +466,9 @@ html { scroll-padding-top: 64px; }
     overflow: auto;
   }
   .nav-links a { display: block; padding: .8rem; }
+  /* If the menu script is unavailable, keep links in normal flow. */
+  nav:has(.menu-toggle[hidden]) { position: static; flex-direction: column; height: auto; padding-top: .75rem; }
+  .menu-toggle[hidden] + .nav-links { position: static; max-height: none; text-align: center; }
 }
 @media (max-width: 600px) {
   .registration, .players { padding: 1.5rem 1rem; }
