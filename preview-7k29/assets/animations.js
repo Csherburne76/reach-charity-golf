@@ -29,12 +29,12 @@
     });
     const start = performance.now();
     function draw(now) {
-      const progress = Math.min((now - start) / 850, 1);
+      const progress = Math.min((now - start) / 1600, 1);
       if (progress >= 1 || reduced.matches) {
         counters.forEach(({ display }) => display.remove());
         return;
       }
-      const fraction = 1 - (1 - progress) ** 3;
+      const fraction = 1 - (1 - progress) ** 2;
       for (const { display, total } of counters) {
         display.textContent = dollars.format(total * fraction);
       }
@@ -43,25 +43,38 @@
     draw(start);
   }
 
+  // Leave room below each entrance so it plays inside the viewport.
   const observer = new IntersectionObserver(entries => {
+    const groups = new Map();
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       const element = entry.target;
       observer.unobserve(element);
-      if (element.matches('.milestones')) countUp(element);
-      else element.classList.add('entered');
+      if (element.matches('.milestones')) {
+        countUp(element);
+        continue;
+      }
+
+      // Only stagger items that entered together, not cards stacked on a phone.
+      const group = element.parentElement;
+      const index = groups.get(group) || 0;
+      groups.set(group, index + 1);
+      element.style.setProperty('--delay', Math.min(index, 4) * 115 + 'ms');
+      element.classList.replace('waiting', 'entered');
     }
-  }, { threshold: .08 });
+  }, { rootMargin: '0px 0px -96px 0px' });
 
-  // Stagger siblings that arrive together, with a short cap for long lists.
-  for (const selector of ['.schedule-item', '.gold-sponsors li', '.specialty-sponsors > div', '.tier-card']) {
-    document.querySelectorAll(selector).forEach((element, i) => {
-      element.style.setProperty('--delay', Math.min(i, 4) * 55 + 'ms');
-      observer.observe(element);
-    });
+  const targets = document.querySelectorAll(
+    '.schedule-item, .gold-sponsors li, .specialty-sponsors > div, .tier-card, ' +
+    '.milestones, .prize-frame, .title-sponsor, .hole-sponsors'
+  );
+  for (const element of targets) {
+    if (!element.matches('.milestones')) element.classList.add('waiting');
+    observer.observe(element);
   }
-  document.querySelectorAll('.milestones, .prize-frame, .title-sponsor, .hole-sponsors')
-    .forEach(element => observer.observe(element));
 
-  reduced.addEventListener('change', () => observer.disconnect(), { once: true });
+  reduced.addEventListener('change', () => {
+    observer.disconnect();
+    targets.forEach(element => element.classList.remove('waiting', 'entered'));
+  }, { once: true });
 })();

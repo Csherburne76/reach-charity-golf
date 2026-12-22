@@ -8,26 +8,31 @@ nav.is-scrolled {
   nav { transition: background-color .3s, box-shadow .3s; }
   nav:not(.is-scrolled) { background-color: rgba(26, 61, 43, .91); }
 
-  .hero-bg { animation: fairway 18s ease-out forwards; }
+  .hero-bg { animation: fairway 12s ease-out forwards; }
   @keyframes fairway {
-    to { transform: scale(1.045); }
+    to { transform: scale(1.09); }
   }
 
-  .hero h1, .form-hero h1, .entered {
-    animation: arrive .6s cubic-bezier(.22,.7,.3,1) var(--delay, 0ms) backwards;
+  .hero-content, .form-hero h1, .entered {
+    animation: arrive .9s cubic-bezier(.2,.65,.3,1) var(--delay, 0ms) backwards;
   }
+  .hero-content, .form-hero h1 { animation-duration: 1.1s; }
+  .schedule-item { --rise: 14px; }
+  .prize-frame { --rise: 32px; }
+  .prize-frame.entered { animation-duration: 1.1s; }
+  .title-sponsor, .hole-sponsors { --rise: 0px; --initial: .62; }
+  .hole-sponsors.entered { animation-duration: 1.4s; }
+  .waiting { opacity: var(--initial, .32); translate: 0 var(--rise, 24px); }
   @keyframes arrive {
-    from { opacity: .68; translate: 0 9px; }
+    from { opacity: var(--initial, .32); translate: 0 var(--rise, 24px); }
   }
-  .prize-frame.entered { animation-duration: .85s; }
-  .hole-sponsors.entered { animation: tribute 1.1s ease-out; }
-  @keyframes tribute {
-    from { opacity: .7; }
-  }
+  .waiting:focus-within, .entered:focus-within { animation: none; opacity: 1; translate: none; }
 
+  .title-sponsor.waiting .eyebrow::before,
+  .title-sponsor.waiting .eyebrow::after { transform: scaleX(0); }
   .title-sponsor.entered .eyebrow::before,
   .title-sponsor.entered .eyebrow::after {
-    animation: extend .75s ease-out backwards;
+    animation: extend 1.15s ease-out .12s backwards;
     transform-origin: right;
   }
   .title-sponsor.entered .eyebrow::after { transform-origin: left; }
@@ -59,9 +64,9 @@ nav.is-scrolled {
   }
   .tier-card:not(.coming-soon):hover, .gold-sponsors li:has(a):hover,
   .specialty-sponsors > div:has(a):hover {
-    transform: translateY(-3px);
+    transform: translateY(-5px);
     box-shadow: 0 10px 24px #1a3d2b17;
   }
   .sponsor-panels a img, .dealer-logo, .hero-logo img { transition: transform .35s ease-out; }
-  .sponsor-panels a:hover img, .dealer a:hover img, .hero-logo:hover img { transform: scale(1.025); }
+  .sponsor-panels a:hover img, .dealer a:hover img, .hero-logo:hover img { transform: scale(1.045); }
 }
