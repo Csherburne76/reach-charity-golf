@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Preview · 2027 Reach Charity Golf Tournament</title>
+<link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
 
 <!-- Open Graph / Link Preview -->
 <meta property="og:title" content="2027 Reach Charity Golf Tournament">
@@ -18,7 +19,7 @@
 <meta name="twitter:image" content="https://images.unsplash.com/photo-1500932334442-8761ee4810a7?w=1200&auto=format&fit=crop&q=80">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
-<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="assets/css/home.css?v=2">
 
   <script src="assets/menu.js" defer></script>
 </head>
@@ -32,6 +33,7 @@
   <ul class="nav-links" id="navigation">
     <li><a href="#about">About</a></li>
     <li><a href="#cause">The Cause</a></li>
+    <li><a href="#thankyou">Our Sponsors</a></li>
     <li><a href="sponsor-form-9.html">Sponsorships</a></li>
     <li><a href="https://brushfire.com/reach/2027golf/636549" target="_blank" rel="noopener" class="nav-cta">Player Registration</a></li>
 
@@ -42,7 +44,7 @@
 <section class="hero">
   <div class="hero-bg"></div>
   <div class="hero-overlay"></div>
-  <img class="hero-logo" src="assets/images/highland-pines.png" alt="Highland Pines Golf Club">
+  <a class="hero-logo" href="https://golfhighlandpines.com/" target="_blank" rel="noopener"><img width="220" src="assets/images/highland-pines.png" alt="Highland Pines Golf Club"></a>
   <div class="hero-content">
     <div class="hero-date-badge">Monday · February 22, 2027</div>
     <h1>2027 Reach<span>Charity Golf Tournament</span></h1>
@@ -210,49 +212,96 @@
     </div>
     <div class="dealer">
       <p class="dealer-label">Sponsored by</p>
-      <img src="assets/images/planet-ford.png" alt="Randall Reed's Planet Ford Spring TX" class="dealer-logo">
+      <a href="https://www.planetford45.com/" target="_blank" rel="noopener"><img src="assets/images/planet-ford.png" alt="Randall Reed’s Planet Ford Spring" class="dealer-logo"></a>
     </div>
     <p class="prize-copy">Make the shot of a lifetime and drive home in style.<br>One hole. One chance. One unforgettable moment.</p>
   </div>
 </div>
 
-<div id="thankyou" class="thanks">
-  <div class="thanks-inner">
-    <p class="thanks-label">Thank You</p>
-    <h2 class="thanks-heading">Our <span class="gold-text">sponsors</span></h2>
-    <div class="thanks-divider"></div>
-    <p class="thanks-copy">We are so grateful for the generosity of the sponsors who make this tournament possible and who help open the door for more students and leaders to be part of the Reach Conferences.</p>
+<section id="thankyou" class="thanks" aria-labelledby="sponsor-heading">
+  <header>
+    <p class="eyebrow">With gratitude</p>
+    <h2 id="sponsor-heading">Our sponsors</h2>
+    <p>Our sponsors make this tournament possible. Their generosity reaches beyond the fairway, helping students attend Reach Conference.</p>
+  </header>
 
-    <!-- Sponsor list. Add one li per sponsor under the appropriate heading. -->
-    <div id="sponsors">
-      <h3>Title Sponsor</h3>
+  <!-- Add one list item per sponsor under the appropriate heading. -->
+  <div id="sponsors">
+    <div class="title-sponsor">
+      <svg width="48" height="48" fill="none" stroke="currentColor" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 5h24v8c0 12-7 17-12 17S12 25 12 13ZM12 9H4q0 13 11 13M36 9h8q0 13-11 13M24 30v8m-8 4h16l-2-4H18Z"/>
+        <path d="m24 10 1.7 3.6 4 .6-2.9 2.8.7 4-3.5-1.9-3.5 1.9.7-4-2.9-2.8 4-.6Z" fill="currentColor" stroke="none"/>
+      </svg>
+      <h3 class="eyebrow">2027 Title Sponsor</h3>
       <ul>
-        <li>Griff-Ark Construction</li>
+        <li><a href="https://www.griff-ark.com/" target="_blank" rel="noopener">
+          Griff-Ark Construction
+          <span>Visit website ↗</span>
+        </a></li>
       </ul>
-      <h3>Gold Sponsors</h3>
+    </div>
+
+    <div class="sponsor-panels">
+      <div class="gold-sponsors">
+        <h3 class="eyebrow">Gold Sponsors</h3>
+        <ul>
+          <li><a href="https://www.positiveimpactco.com/" target="_blank" rel="noopener">
+              <img width="220" src="assets/images/positive-impact-construction.svg" alt="Positive Impact Construction">
+              <span>Visit website ↗</span>
+            </a></li>
+          <li>The Odom Family</li>
+        </ul>
+      </div>
+
+      <div class="specialty-sponsors">
+        <div>
+          <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M5 3v8a4 4 0 0 0 8 0V3M9 3v26M25 3c-5 3-6 9-6 15h6m0-15v26"/>
+          </svg>
+          <h3 class="eyebrow">Lunch Sponsor</h3>
+          <ul>
+            <li><a href="https://www.positiveimpactco.com/" target="_blank" rel="noopener">
+              <img width="220" src="assets/images/positive-impact-construction.svg" alt="Positive Impact Construction">
+              <span>Visit website ↗</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6 9h20l-3 20H9ZM8 16q4-3 8 0t8 0M17 21l4-18h6"/>
+          </svg>
+          <h3 class="eyebrow">Beverage Sponsor</h3>
+          <ul>
+            <li><a href="https://hughescozadortho.com/" target="_blank" rel="noopener">
+              <img width="220" src="assets/images/hughes-cozad.png" alt="Hughes &amp; Cozad Orthodontics">
+              <span>Visit website ↗</span>
+            </a></li>
+          </ul>
+        </div>
+        <div>
+          <svg width="32" height="32" fill="none" stroke="currentColor" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M12 25V3l15 5-15 5M8 21c-9 2-5 8 6 8s15-6 2-8"/>
+            <circle cx="26" cy="19" r="2"/>
+          </svg>
+          <h3 class="eyebrow">Putting Bonanza Sponsor</h3>
+          <ul>
+            <li><a href="https://www.woodsdesignhouse.com/" target="_blank" rel="noopener">
+              <img width="220" src="assets/images/woods-design-house.png" alt="Woods Design House">
+              <span>Visit website ↗</span>
+            </a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="hole-sponsors">
+      <h3 class="eyebrow">Hole Sponsor</h3>
       <ul>
-        <li><img src="assets/images/positive-impact-construction.svg" alt="Positive Impact Construction"></li>
-        <li>The Odom Family</li>
-      </ul>
-      <h3>Lunch Sponsor</h3>
-      <ul>
-        <li>Positive Impact Construction</li>
-      </ul>
-      <h3>Beverage Sponsor</h3>
-      <ul>
-        <li><img src="assets/images/hughes-cozad.png" alt="Hughes &amp; Cozad Orthodontics"></li>
-      </ul>
-      <h3>Putting Bonanza Sponsor</h3>
-      <ul>
-        <li><a href="https://www.woodsdesignhouse.com/"><img src="assets/images/woods-design-house.png" alt="Woods Design House"></a></li>
-      </ul>
-      <h3>Hole Sponsor</h3>
-      <ul>
-        <li><em>In Memory of Ricky Shaheen</em></li>
+        <li><em>In loving memory of</em> Ricky Shaheen</li>
       </ul>
     </div>
   </div>
-</div>
+</section>
 
 <section class="activities" aria-labelledby="activities-title">
   <h2 id="activities-title" class="section-title">In-Kind Activities</h2>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>The Reach Foundation</title>
+  <rect width="128" height="128" rx="20" fill="#1a3d2b"/>
+  <g fill="#fff" transform="translate(24.4 10) scale(.9)">
+    <!-- Flame -->
+    <path d="M40 39C19 27 45 18 43 1C62 18 36 26 40 39ZM44 40C37 34 51 24 52 17C62 29 55 39 44 40Z"/>
+    <!-- Central T and mirrored stripes -->
+    <path d="M37 42H51V47H47V85L44 87L41 85V47H37Z"/>
+    <path id="stripes" d="M1 64L35 42V49H38V55L1 80ZM1 83L38 58V73L1 98ZM1 101L38 76V87L42 90L1 118Z"/>
+    <use href="#stripes" transform="translate(88 0) scale(-1 1)"/>
+  </g>
+</svg>
