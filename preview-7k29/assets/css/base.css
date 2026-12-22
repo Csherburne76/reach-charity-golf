@@ -1,0 +1,14 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green-dark: #1a3d2b;
+  --green-mid: #2d6a4f;
+  --green-light: #52b788;
+  --gold: #c9a84c;
+  --gold-light: #e8cc80;
+  --cream: #f8f4ec;
+  --white: #ffffff;
+  --gray-light: #f2f0eb;
+  --text-dark: #1a1a1a;
+  --text-mid: #3a3a3a;
+}
+html { font-variant-numeric: lining-nums; }
